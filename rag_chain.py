@@ -13,18 +13,15 @@ def _secret(name):
 
 
 GROQ_KEY = _secret("GROQ_API_KEY")
-GOOGLE_KEY = _secret("GOOGLE_API_KEY")
 
-if GROQ_KEY and GOOGLE_KEY:
-    # Cloud mode: Groq (chat) + Gemini (embeddings)
+if GROQ_KEY:
+    # Cloud mode: Groq (chat) + FastEmbed (embeddings, no key needed)
     from langchain_groq import ChatGroq
-    from langchain_google_genai import GoogleGenerativeAIEmbeddings
+    from langchain_community.embeddings.fastembed import FastEmbedEmbeddings
 
     CHAT_MODEL = "llama-3.3-70b-versatile"
     llm = ChatGroq(model=CHAT_MODEL, temperature=0.2, api_key=GROQ_KEY)
-    embeddings = GoogleGenerativeAIEmbeddings(
-        model="models/gemini-embedding-001", google_api_key=GOOGLE_KEY
-    )
+    embeddings = FastEmbedEmbeddings(model_name="BAAI/bge-small-en-v1.5")
 else:
     # Local mode: Ollama
     from langchain_ollama import OllamaEmbeddings, OllamaLLM
