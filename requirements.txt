@@ -1,8 +1,10 @@
 streamlit[pdf]
 langchain
 langchain-community
-langchain-ollama
 langchain-text-splitters
+langchain-groq
+langchain-google-genai
+langchain-ollama
 pymupdf
 faiss-cpu
 ollama
